@@ -1,0 +1,22 @@
+/* Shared case-study canvas; product demos retain their own UI palette. */
+body.portfolio-case{background:#fafaf8;color:#26372f;--ink:#26372f;--muted:#536158;--accent:#345d49}
+.portfolio-case main p,.portfolio-case main li,.portfolio-case .facts span,.portfolio-case .flow span,.portfolio-case figcaption,.portfolio-case .note,.portfolio-case th,.portfolio-case .number,.portfolio-case .momo-cue{color:#536158}
+.portfolio-case h1,.portfolio-case h2,.portfolio-case h3,.portfolio-case .facts b,.portfolio-case .evidence b,.portfolio-case .decision-chain b,.portfolio-case .survey-findings strong,.portfolio-case .cue-arrow{color:#26372f}
+.portfolio-case .decision-status{color:#536158!important}
+.portfolio-case .callout,.portfolio-case.atlas-case .callout{background:#edf0eb;color:#26372f}
+.portfolio-case .scene-controls button{color:#26372f}.portfolio-case .scene-controls button[aria-pressed=true]{background:#26372f;color:#fff}
+.portfolio-case .jump a:hover,.portfolio-case button:hover{background:#26372f;color:#fff}
+.portfolio-case a:focus-visible,.portfolio-case button:focus-visible{outline:3px solid #345d49;outline-offset:4px}
+.portfolio-case .iteration-visuals{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.6fr) minmax(0,1fr);gap:26px;align-items:start;margin:36px 0}
+.portfolio-case .iteration-visuals article{min-width:0;border-top:1px solid #bbc5bd;padding-top:18px}.portfolio-case .iteration-visuals .eyebrow{margin:0 0 16px;letter-spacing:1px}
+.portfolio-case .iteration-visuals img{width:100%;height:auto;display:block;border:1px solid #d2d8d1}.portfolio-case .iteration-visuals h3{font-size:23px}
+.portfolio-case .iteration-visuals p,.portfolio-case .iteration-visuals li{font-size:15px}.portfolio-case .iteration-feedback ul{padding-left:18px}.portfolio-case .iteration-feedback li{margin-bottom:20px}
+.portfolio-case .iteration-arrow{font-size:36px!important}.portfolio-case .outcome-split{display:grid;grid-template-columns:1fr 1fr;gap:48px}.portfolio-case .outcome-split article{border-top:1px solid #bbc5bd;padding-top:15px}.portfolio-case .outcome-split ul{padding-left:20px}.portfolio-case .outcome-split li,.portfolio-case .next-priorities li{margin-bottom:18px}.portfolio-case .next-priorities{padding-left:22px;max-width:850px}
+@media(max-width:800px){.portfolio-case .iteration-visuals,.portfolio-case .outcome-split{grid-template-columns:1fr}.portfolio-case .iteration-arrow{display:none}}
+
+/* Match the portfolio index canvas and image surroundings. */
+body.portfolio-case{--paper:#fafaf8;color-scheme:light}
+.portfolio-case .animated-cards img,.portfolio-case .phones,.portfolio-case .detection-entry,.portfolio-case .feedback-phone{background:var(--paper)!important}
+.portfolio-case .player{background:var(--paper);border-color:#bbc5bd}
+
+.portfolio-case .animated-cards img{clip-path:inset(.4% 1% round 16% / 8%)}

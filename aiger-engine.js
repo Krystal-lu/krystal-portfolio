@@ -5,7 +5,7 @@ function reduce(prev,action){const s=JSON.parse(JSON.stringify(prev));const log=
 if(s.severity==='critical'&&['toggle','mode','all-off','pan','ignite','heat','oven','dishwasher'].includes(action.type))return s;
 switch(action.type){
 case 'reset':return initial();
-case 'toggle':if(action.device==='fridge')break;s.devices[action.device]=!s.devices[action.device];if(action.device==='cooktop'){s.heat=s.devices.cooktop?'Low':'Off';s.gas=s.devices.cooktop;}log(action.device+' '+(s.devices[action.device]?'on':'off'));break;
+case 'toggle':if(!Object.prototype.hasOwnProperty.call(s.devices,action.device)||action.device==='fridge')break;s.devices[action.device]=!s.devices[action.device];if(action.device==='cooktop'){s.heat=s.devices.cooktop?'Low':'Off';s.gas=s.devices.cooktop;if(s.devices.cooktop){s.devices.hood=true;log('Ventilation automatically activated.');}}if(action.device==='oven')s.ovenStage=s.devices.oven?'Ready':'Off';if(action.device==='dishwasher')s.dishStage=s.devices.dishwasher?'Ready':'Off';if(s.devices[action.device])s.mode='active';log(action.device+' '+(s.devices[action.device]?'on':'off'));break;
 case 'mode':s.mode=action.value;if(s.mode==='standby'){s.devices.lights=false;s.devices.cooktop=false;s.devices.hood=false;s.heat='Off';s.gas=false;if(s.ovenStage!=='Keeping warm'){s.devices.oven=false;s.ovenStage='Off';}s.devices.dishwasher=false;s.dishStage='Off';}else s.devices.lights=true;log('Mode: '+s.mode+'. Fridge and safety monitoring remain active.');break;
 case 'shutdown-dialog':s.modal='shutdown';break;
 case 'all-off':Object.keys(s.devices).forEach(k=>s.devices[k]=false);s.heat='Off';s.gas=false;s.ovenStage='Off';s.dishStage='Off';s.mode='off';s.modal=null;log('All appliances powered off; manual restart required.');break;
